@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Priya Sharma — Pediatric Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3A8DFF;
+    --blue-light: #6FAAFF;
+    --blue-pale: #EBF2FF;
+    --teal: #00C9B1;
+    --teal-light: #5EEADC;
+    --teal-pale: #E6FAF8;
+    --purple: #9B7FFF;
+    --purple-pale: #F3EFFF;
+    --mint: #A8F0E8;
+    --bg: #F8FAFB;
+    --white: #FFFFFF;
+    --text: #0D1B2A;
+    --text-mid: #3D5166;
+    --text-light: #7A90A7;
+    --border: rgba(58,141,255,0.12);
+    --glass: rgba(255,255,255,0.72);
+    --shadow-soft: 0 8px 40px rgba(58,141,255,0.10);
+    --shadow-card: 0 2px 24px rgba(13,27,42,0.07);
+    --radius: 20px;
+    --radius-lg: 32px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  /* ─── UTILITIES ─── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); background: var(--blue-pale); padding: 5px 14px; border-radius: 100px;
+  }
+  .tag.teal { color: var(--teal); background: var(--teal-pale); }
+  .tag.purple { color: var(--purple); background: var(--purple-pale); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 600;
+    cursor: pointer; border: none; text-decoration: none; transition: all .28s cubic-bezier(.34,1.56,.64,1);
+  }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 28px rgba(58,141,255,.38); }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 36px rgba(58,141,255,.48); }
+  .btn-ghost { background: var(--white); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { background: var(--blue-pale); border-color: var(--blue); transform: translateY(-2px); }
+  .section-header { text-align: center; max-width: 580px; margin: 0 auto 64px; }
+  .section-header h2 { font-family: 'Fraunces', serif; font-size: clamp(2rem,4vw,3rem); font-weight: 600; line-height: 1.15; margin: 14px 0 18px; }
+  .section-header p { color: var(--text-mid); font-size: 17px; }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 14px 0;
+    transition: all .4s ease;
+  }
+  nav.scrolled {
+    background: rgba(248,250,251,0.85);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(58,141,255,.35);
+  }
+  .logo-mark svg { width: 20px; height: 20px; fill: #fff; }
+  .logo-text { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: var(--text); }
+  .logo-text span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--text-mid); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(58,141,255,.09) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, rgba(0,201,177,.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(155,127,255,.06) 0%, transparent 50%);
+  }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.6;
+    animation: float 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 500px; height: 500px; right: -100px; top: -100px; background: radial-gradient(circle, rgba(58,141,255,.18), transparent 70%); animation-delay: 0s; }
+  .blob-2 { width: 350px; height: 350px; right: 200px; bottom: 0; background: radial-gradient(circle, rgba(0,201,177,.15), transparent 70%); animation-delay: -3s; }
+  .blob-3 { width: 250px; height: 250px; left: -50px; top: 40%; background: radial-gradient(circle, rgba(155,127,255,.12), transparent 70%); animation-delay: -5s; }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .hero-tag { margin-bottom: 22px; }
+  .hero-title {
+    font-family: 'Fraunces', serif; font-size: clamp(2.4rem,5vw,3.8rem); font-weight: 600; line-height: 1.1;
+    margin-bottom: 22px;
+  }
+  .hero-title em { font-style: italic; color: var(--blue); }
+  .hero-sub { font-size: 18px; color: var(--text-mid); max-width: 440px; margin-bottom: 38px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-stats { display: flex; gap: 32px; }
+  .stat-item { }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 600; color: var(--text); }
+  .stat-label { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-illustration {
+    width: 100%; max-width: 500px; aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(58,141,255,.08), rgba(0,201,177,.08));
+    border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+    display: flex; align-items: center; justify-content: center;
+    animation: morph 10s ease-in-out infinite, floatY 6s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes morph {
+    0%,100% { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; }
+    33% { border-radius: 55% 45% 40% 60% / 60% 55% 45% 40%; }
+    66% { border-radius: 45% 55% 60% 40% / 40% 60% 55% 45%; }
+  }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  .hero-illustration svg { width: 70%; height: 70%; }
+  .floating-card {
+    position: absolute; background: var(--glass); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow-card);
+    display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500;
+    animation: floatCard 5s ease-in-out infinite;
+  }
+  .fc-1 { bottom: 60px; left: -20px; animation-delay: 0s; }
+  .fc-2 { top: 60px; right: -20px; animation-delay: -2s; }
+  .fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  .fc-dot.purple { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ─── ABOUT ─── */
+  #about { padding: 120px 0; background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-visual { position: relative; }
+  .doctor-card {
+    background: linear-gradient(135deg, var(--blue-pale), var(--teal-pale));
+    border-radius: var(--radius-lg); padding: 40px 36px;
+    border: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .doctor-card::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,141,255,.15), transparent 70%);
+  }
+  .doctor-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 48px;
+    box-shadow: 0 8px 28px rgba(58,141,255,.35);
+  }
+  .doctor-name { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 4px; }
+  .doctor-title { color: var(--blue); font-size: 14px; font-weight: 500; margin-bottom: 20px; }
+  .qual-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .qual-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-mid); }
+  .qual-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .exp-badges { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .badge {
+    background: var(--white); border-radius: 12px; padding: 10px 16px;
+    font-size: 13px; font-weight: 600; color: var(--text); border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+  .badge span { display: block; font-size: 18px; font-family: 'Fraunces', serif; color: var(--blue); }
+  .about-text h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem,3.5vw,2.6rem); font-weight: 600; line-height: 1.2; margin: 14px 0 20px; }
+  .about-text p { color: var(--text-mid); margin-bottom: 16px; font-size: 16px; }
+  .trust-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .trust-list li { display: flex; align-items: flex-start; gap: 14px; }
+  .trust-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--blue-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+  .trust-text strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .trust-text span { font-size: 13px; color: var(--text-light); }
+
+  /* ─── SERVICES ─── */
+  #services { padding: 120px 0; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: var(--white); border-radius: var(--radius); padding: 32px 28px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    transition: all .35s cubic-bezier(.34,1.56,.64,1); position: relative; overflow: hidden; cursor: pointer;
+  }
+  .service-card::after {
+    content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(58,141,255,.04), rgba(0,201,177,.04));
+    opacity: 0; transition: opacity .3s;
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(58,141,255,.15); border-color: rgba(58,141,255,.3); }
+  .service-card:hover::after { opacity: 1; }
+  .service-icon { font-size: 36px; margin-bottom: 18px; display: block; }
+  .service-card h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+  .service-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+  .service-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: var(--blue); font-size: 13px; font-weight: 600; text-decoration: none; transition: gap .2s; }
+  .service-link:hover { gap: 10px; }
+
+  /* ─── APPOINTMENT ─── */
+  #appointment { padding: 120px 0; background: var(--white); }
+  .appt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .appt-info h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem,3.5vw,2.6rem); font-weight: 600; line-height: 1.2; margin: 14px 0 18px; }
+  .appt-info p { color: var(--text-mid); margin-bottom: 28px; }
+  .availability-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .availability-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg); border-radius: 12px; font-size: 14px; gap: 12px; }
+  .avail-day { font-weight: 600; flex: 1; }
+  .avail-time { color: var(--text-mid); text-align: right; }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .appt-form { background: var(--bg); border-radius: var(--radius-lg); padding: 36px; border: 1px solid var(--border); }
+  .form-title { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-mid); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 16px; border-radius: 12px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    border: 1.5px solid var(--border); background: var(--white); color: var(--text);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--blue); box-shadow: 0 0 0 3px rgba(58,141,255,.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .slot {
+    padding: 8px 14px; border-radius: 100px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .2s; background: var(--white);
+  }
+  .slot:hover, .slot.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { padding: 120px 0; }
+  .testimonials-track { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  .testi-card {
+    background: var(--white); border-radius: var(--radius); padding: 30px 28px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    min-width: 320px; flex-shrink: 0; scroll-snap-align: start;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+  .testi-stars { color: #FFB800; font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 15px; color: var(--text-mid); font-style: italic; line-height: 1.7; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-pale), var(--teal-pale)); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .testi-name { font-weight: 600; font-size: 14px; }
+  .testi-role { font-size: 12px; color: var(--text-light); }
+  .testi-controls { display: flex; gap: 10px; margin-top: 28px; justify-content: center; }
+  .testi-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--white); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+  .testi-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* ─── EMERGENCY ─── */
+  #emergency {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0F2340, #1A3A6B);
+    position: relative; overflow: hidden;
+  }
+  .emergency-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(58,141,255,.12), transparent);
+  }
+  .emergency-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; position: relative; z-index: 1; flex-wrap: wrap; }
+  .emergency-text h2 { font-family: 'Fraunces', serif; font-size: clamp(1.6rem,3vw,2.3rem); color: #fff; margin-bottom: 10px; }
+  .emergency-text p { color: rgba(255,255,255,.65); font-size: 16px; }
+  .emergency-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-emergency { background: #FF4757; color: #fff; box-shadow: 0 8px 28px rgba(255,71,87,.4); animation: pulse 2s infinite; }
+  .btn-emergency:hover { background: #FF2740; box-shadow: 0 14px 36px rgba(255,71,87,.5); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 8px 28px rgba(255,71,87,.4); } 50% { box-shadow: 0 8px 28px rgba(255,71,87,.7); } }
+  .btn-ghost-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+  .btn-ghost-white:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.9); color: #fff; transform: translateY(-2px); }
+
+  /* ─── BLOG ─── */
+  #blog { padding: 120px 0; background: var(--white); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .blog-card {
+    background: var(--bg); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    text-decoration: none; color: inherit; display: block;
+  }
+  .blog-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(58,141,255,.15); }
+  .blog-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .blog-thumb-1 { background: linear-gradient(135deg, var(--blue-pale), #D4E9FF); }
+  .blog-thumb-2 { background: linear-gradient(135deg, var(--teal-pale), #C8F7F4); }
+  .blog-thumb-3 { background: linear-gradient(135deg, var(--purple-pale), #E8E0FF); }
+  .blog-body { padding: 24px; }
+  .blog-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .blog-date { font-size: 12px; color: var(--text-light); }
+  .blog-card h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; line-height: 1.35; }
+  .blog-card p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer { background: #0D1B2A; padding: 80px 0 36px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand p { color: rgba(255,255,255,.5); font-size: 14px; margin-top: 14px; max-width: 280px; line-height: 1.7; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,.65); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .footer-bottom p { color: rgba(255,255,255,.35); font-size: 13px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-text { font-family: 'Fraunces', serif; font-size: 16px; color: #fff; }
+
+  /* ─── FLOATING CTA ─── */
+  .float-cta {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    background: var(--blue); color: #fff; border: none; cursor: pointer;
+    padding: 14px 22px; border-radius: 100px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 8px 28px rgba(58,141,255,.45); display: flex; align-items: center; gap: 8px;
+    transition: all .3s cubic-bezier(.34,1.56,.64,1); text-decoration: none;
+  }
+  .float-cta:hover { transform: scale(1.06) translateY(-3px); box-shadow: 0 14px 36px rgba(58,141,255,.55); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { display: none; }
+    .about-grid, .appt-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .emergency-inner { flex-direction: column; text-align: center; }
+    .emergency-actions { justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4V7z"/></svg>
+        </div>
+        <span class="logo-text">Dr.<span> Sharma</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#blog">Health Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:+919876543210" class="btn btn-ghost" style="padding:10px 20px;font-size:13px;">📞 Call Clinic</a>
+        <a href="#appointment" class="btn btn-primary" style="padding:10px 20px;font-size:13px;">Book Now</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag reveal">
+          <span class="tag">🏥 Trusted by 5000+ Families</span>
+        </div>
+        <h1 class="hero-title reveal" style="transition-delay:.1s">
+          Caring for Your Child's Health with <em>Compassion</em> & Expertise
+        </h1>
+        <p class="hero-sub reveal" style="transition-delay:.2s">
+          Expert pediatric care that grows with your child — from newborns to teenagers. Modern medicine with a warm, human touch.
+        </p>
+        <div class="hero-actions reveal" style="transition-delay:.3s">
+          <a href="#appointment" class="btn btn-primary">📅 Book Appointment</a>
+          <a href="#about" class="btn btn-ghost">Meet the Doctor</a>
+        </div>
+        <div class="hero-stats reveal" style="transition-delay:.4s">
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5K+</div>
+            <div class="stat-label">Happy Patients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Parent Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal" style="transition-delay:.2s">
+        <div class="hero-illustration">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Doctor figure -->
+            <circle cx="100" cy="55" r="28" fill="url(#docGrad)" />
+            <rect x="72" y="85" width="56" height="65" rx="14" fill="url(#docGrad)" />
+            <!-- Stethoscope -->
+            <path d="M85 100 Q75 120 80 140 Q85 155 100 155 Q115 155 120 140 Q125 120 115 100" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="100" cy="157" r="7" fill="white" />
+            <!-- Face -->
+            <circle cx="91" cy="52" r="3" fill="white" />
+            <circle cx="109" cy="52" r="3" fill="white" />
+            <path d="M92 64 Q100 70 108 64" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Child -->
+            <circle cx="145" cy="130" r="18" fill="url(#kidGrad)" />
+            <rect x="130" y="149" width="30" height="35" rx="10" fill="url(#kidGrad)" />
+            <!-- Child face -->
+            <circle cx="139" cy="128" r="2.5" fill="white" />
+            <circle cx="151" cy="128" r="2.5" fill="white" />
+            <path d="M140 136 Q145 141 150 136" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Heart -->
+            <path d="M60 80 C60 75 55 70 50 75 C45 70 40 75 40 80 C40 90 50 98 50 98 C50 98 60 90 60 80Z" fill="rgba(255,71,87,.7)" />
+            <defs>
+              <linearGradient id="docGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3A8DFF"/>
+                <stop offset="100%" stop-color="#00C9B1"/>
+              </linearGradient>
+              <linearGradient id="kidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9B7FFF"/>
+                <stop offset="100%" stop-color="#3A8DFF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="floating-card fc-1">
+          <div class="fc-dot"></div>
+          <div>
+            <div style="font-size:12px;color:var(--text-light)">Next Available</div>
+            <div style="font-weight:600;font-size:13px">Today 3:30 PM</div>
+          </div>
+        </div>
+        <div class="floating-card fc-2">
+          <div class="fc-dot purple"></div>
+          <div>
+            <div style="font-size:12px;color:var(--text-light)">Emergency Line</div>
+            <div style="font-weight:600;font-size:13px">24/7 Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="doctor-card">
+          <div class="doctor-avatar">👩‍⚕️</div>
+          <div class="doctor-name">Dr. Priya Sharma</div>
+          <div class="doctor-title">MBBS, MD (Pediatrics) · Child Health Specialist</div>
+          <ul class="qual-list">
+            <li>MBBS — AIIMS New Delhi (2006)</li>
+            <li>MD Pediatrics — PGIMER Chandigarh (2010)</li>
+            <li>Fellowship in Neonatology — Apollo Hospitals</li>
+            <li>Member, Indian Academy of Pediatrics</li>
+          </ul>
+          <div class="exp-badges">
+            <div class="badge"><span>15+</span>Years</div>
+            <div class="badge"><span>5K+</span>Patients</div>
+            <div class="badge"><span>4.9</span>Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:.15s">
+        <span class="tag">About the Doctor</span>
+        <h2>Dedicated to Every Child's Wellbeing from Day One</h2>
+        <p>Dr. Priya Sharma brings over 15 years of specialized experience in pediatric medicine — combining evidence-based care with genuine warmth and empathy that parents and children trust.</p>
+        <p>Her clinic is designed to feel less like a hospital and more like a safe, friendly space where children feel comfortable and parents feel heard.</p>
+        <ul class="trust-list">
+          <li>
+            <div class="trust-icon">🔬</div>
+            <div class="trust-text">
+              <strong>Evidence-Based Medicine</strong>
+              <span>Latest protocols and research-backed treatments for every age group</span>
+            </div>
+          </li>
+          <li>
+            <div class="trust-icon">💬</div>
+            <div class="trust-text">
+              <strong>Parent-Centered Communication</strong>
+              <span>Clear explanations, no medical jargon — always keeping parents informed</span>
+            </div>
+          </li>
+          <li>
+            <div class="trust-icon">🏠</div>
+            <div class="trust-text">
+              <strong>Child-Friendly Environment</strong>
+              <span>A calming, colorful space designed to ease anxiety in young patients</span>
+            </div>
+          </li>
+        </ul>
+        <div style="margin-top:32px;">
+          <a href="#appointment" class="btn btn-primary">Book a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag teal">Our Services</span>
+      <h2>Comprehensive Care for Every Stage</h2>
+      <p>From newborns to teenagers, we provide specialized care tailored to each developmental stage with the latest medical expertise.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">💉</span>
+        <h3>Vaccination & Immunization</h3>
+        <p>Complete vaccination schedules following IAP guidelines. Painless vaccine administration with post-vaccine care guidance for parents.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <span class="service-icon">📊</span>
+        <h3>Growth Monitoring</h3>
+        <p>Regular tracking of height, weight, and developmental milestones. Early identification of growth concerns with personalized interventions.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <span class="service-icon">👶</span>
+        <h3>Newborn Care</h3>
+        <p>Specialized neonatal care from birth. Breastfeeding support, weight monitoring, jaundice management, and first-week wellness checks.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.05s">
+        <span class="service-icon">🩺</span>
+        <h3>Pediatric Consultation</h3>
+        <p>Comprehensive health assessments for fever, infections, allergies, and chronic conditions. Same-day appointments available for acute illness.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.15s">
+        <span class="service-icon">🧠</span>
+        <h3>Developmental Assessment</h3>
+        <p>Screening for speech delays, learning difficulties, ADHD, and autism spectrum disorders with referral pathways and follow-up support.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.25s">
+        <span class="service-icon">🍎</span>
+        <h3>Nutrition & Wellness</h3>
+        <p>Personalized dietary plans for healthy growth. Management of obesity, malnutrition, food allergies, and picky eating habits.</p>
+        <a href="#" class="service-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="appt-info reveal">
+        <span class="tag purple">Book Appointment</span>
+        <h2>Schedule Your Child's Visit in Minutes</h2>
+        <p>Choose a convenient time and our team will confirm your appointment within 30 minutes. Same-day slots available for urgent cases.</p>
+        <ul class="availability-list">
+          <li><div class="avail-dot"></div><span class="avail-day">Monday – Friday</span><span class="avail-time">9:00 AM – 7:00 PM</span></li>
+          <li><div class="avail-dot"></div><span class="avail-day">Saturday</span><span class="avail-time">9:00 AM – 4:00 PM</span></li>
+          <li><div class="avail-dot" style="background:var(--text-light)"></div><span class="avail-day">Sunday</span><span class="avail-time">Emergency Only</span></li>
+        </ul>
+        <div style="margin-top:28px;padding:20px;background:var(--blue-pale);border-radius:var(--radius);border:1px solid rgba(58,141,255,.15)">
+          <div style="font-size:13px;color:var(--text-mid);margin-bottom:6px;">📞 Prefer to call?</div>
+          <div style="font-size:22px;font-family:'Fraunces',serif;font-weight:600;color:var(--blue)">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="appt-form reveal" style="transition-delay:.15s">
+        <div class="form-title">Book an Appointment</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parent Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Child's Name</label>
+            <input type="text" placeholder="Child's name">
+          </div>
+          <div class="form-group">
+            <label>Child's Age</label>
+            <select>
+              <option>0–3 months</option>
+              <option>3–12 months</option>
+              <option>1–3 years</option>
+              <option>3–6 years</option>
+              <option>6–12 years</option>
+              <option>12+ years</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Visit Type</label>
+            <select>
+              <option>General Consultation</option>
+              <option>Vaccination</option>
+              <option>Newborn Visit</option>
+              <option>Follow-up</option>
+              <option>Emergency</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:6px;">
+          <label>Available Slots</label>
+        </div>
+        <div class="slots">
+          <div class="slot active">9:00 AM</div>
+          <div class="slot">9:30 AM</div>
+          <div class="slot">10:30 AM</div>
+          <div class="slot">11:00 AM</div>
+          <div class="slot">3:00 PM</div>
+          <div class="slot">4:30 PM</div>
+        </div>
+        <div class="form-group">
+          <label>Reason for Visit (Optional)</label>
+          <textarea placeholder="Briefly describe your child's symptoms or reason for visit..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:15px;" onclick="handleBooking(this)">
+          📅 Confirm Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Parent Testimonials</span>
+      <h2>What Parents Say About Us</h2>
+      <p>Thousands of families trust Dr. Sharma with the most important thing in their lives — their children's health.</p>
+    </div>
+    <div class="testimonials-track reveal" id="testiTrack">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Dr. Sharma is absolutely wonderful. My daughter used to be terrified of doctors, but she actually looks forward to her appointments now. The clinic feels so warm and welcoming."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div><div class="testi-name">Ananya Kapoor</div><div class="testi-role">Mother of Riya, 4 years</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"When my newborn had jaundice, I was panicking. Dr. Sharma explained everything clearly, monitored constantly, and made us feel completely supported. Exceptional care."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div><div class="testi-name">Vikram Mehta</div><div class="testi-role">Father of Arjun, 6 months</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The vaccination experience here is completely different. No crying, no drama. The team is so patient with kids. My twins actually asked when they can come back!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div><div class="testi-name">Sunita Patel</div><div class="testi-role">Mother of Twins, 2 years</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We moved to Ahmedabad two years ago and finding Dr. Sharma was a blessing. Her knowledge, her patience, and her genuine love for children is evident in every interaction."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div><div class="testi-name">Rahul Desai</div><div class="testi-role">Father of Aanya, 7 years</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My son has asthma and requires regular monitoring. Dr. Sharma's proactive approach has helped us manage his condition so well. Haven't had a hospital admission in 2 years!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div><div class="testi-name">Kavya Nair</div><div class="testi-role">Mother of Rohan, 9 years</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button class="testi-btn" onclick="scrollTesti(-1)">←</button>
+      <button class="testi-btn" onclick="scrollTesti(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency">
+  <div class="emergency-bg"></div>
+  <div class="container">
+    <div class="emergency-inner">
+      <div class="emergency-text reveal">
+        <h2>🚨 Pediatric Emergency? We're Here.</h2>
+        <p>For urgent situations, call our 24/7 emergency helpline directly. Don't wait for an appointment.</p>
+      </div>
+      <div class="emergency-actions reveal" style="transition-delay:.15s">
+        <a href="tel:+911800001234" class="btn btn-emergency">🚨 Emergency: 1800-001-234</a>
+        <a href="tel:+919876543210" class="btn btn-ghost-white">📞 Clinic: +91 98765 43210</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag teal">Health Tips & Blog</span>
+      <h2>Expert Advice for Raising Healthy Kids</h2>
+      <p>Practical parenting guidance, health tips, and child development insights from Dr. Sharma's desk.</p>
+    </div>
+    <div class="blog-grid">
+      <a href="#" class="blog-card reveal">
+        <div class="blog-thumb blog-thumb-1">🤧</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag" style="font-size:10px;">Immunity</span><span class="blog-date">April 18, 2025</span></div>
+          <h3>Boosting Your Child's Immunity Naturally: A Parent's Guide</h3>
+          <p>Simple, evidence-based strategies to strengthen your child's immune system through diet, sleep, and daily habits.</p>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="transition-delay:.1s">
+        <div class="blog-thumb blog-thumb-2">🍼</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag teal" style="font-size:10px;">Nutrition</span><span class="blog-date">April 5, 2025</span></div>
+          <h3>When & How to Introduce Solid Foods to Your Baby</h3>
+          <p>A comprehensive timeline for introducing solids, common allergens, and signs your baby is ready to begin the journey.</p>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal" style="transition-delay:.2s">
+        <div class="blog-thumb blog-thumb-3">😴</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="tag purple" style="font-size:10px;">Sleep</span><span class="blog-date">March 22, 2025</span></div>
+          <h3>The Science of Sleep: How Much Does Your Child Really Need?</h3>
+          <p>Age-by-age sleep recommendations and practical tips to establish healthy sleep routines from infancy through adolescence.</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px;"><a href="#" class="btn btn-ghost">View All Articles →</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark" style="width:34px;height:34px;border-radius:10px;">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h4v2h-4v4h-2v-4H7v-2h4V7z"/></svg>
+          </div>
+          <span class="footer-logo-text">Dr. Priya Sharma</span>
+        </div>
+        <p>Caring for your child's health with compassion, expertise, and a genuine love for pediatric medicine. Serving Ahmedabad families since 2010.</p>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px;">📍 SG Highway, Ahmedabad, Gujarat</div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px;">📞 +91 98765 43210</div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px;">✉️ dr.priya@example.com</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Vaccination</a></li>
+          <li><a href="#">Growth Monitoring</a></li>
+          <li><a href="#">Newborn Care</a></li>
+          <li><a href="#">Pediatric Consultation</a></li>
+          <li><a href="#">Nutrition Counseling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Dr. Sharma</a></li>
+          <li><a href="#appointment">Book Appointment</a></li>
+          <li><a href="#blog">Health Blog</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#emergency">Emergency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic Hours</h4>
+        <ul>
+          <li><a href="#">🕐 Mon–Fri: 9 AM – 7 PM</a></li>
+          <li><a href="#">🕐 Saturday: 9 AM – 4 PM</a></li>
+          <li><a href="#">🚨 Sunday: Emergency Only</a></li>
+          <li style="margin-top:10px;"><a href="tel:+911800001234" style="color:var(--blue);font-weight:600;">Emergency: 1800-001-234</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dr. Priya Sharma Pediatric Clinic. All rights reserved.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="#" style="color:rgba(255,255,255,.35);font-size:13px;text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,.35);font-size:13px;text-decoration:none;">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="#appointment" class="float-cta">📅 Book Now</a>
+
+<script>
+  // ─── NAVBAR SCROLL ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // ─── SLOT SELECTION ───
+  document.querySelectorAll('.slot').forEach(slot => {
+    slot.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+      slot.classList.add('active');
+    });
+  });
+
+  // ─── TESTIMONIAL SCROLL ───
+  function scrollTesti(dir) {
+    const track = document.getElementById('testiTrack');
+    track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  }
+
+  // ─── BOOKING HANDLER ───
+  function handleBooking(btn) {
+    btn.textContent = '✅ Appointment Requested!';
+    btn.style.background = '#00C9B1';
+    btn.style.boxShadow = '0 8px 28px rgba(0,201,177,.38)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '📅 Confirm Appointment';
+      btn.style.background = '';
+      btn.style.boxShadow = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+
+  // ─── HAMBURGER ───
+  document.getElementById('hamburger').addEventListener('click', function() {
+    this.classList.toggle('open');
+  });
+
+  // ─── STAGGER SERVICE CARDS ───
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
